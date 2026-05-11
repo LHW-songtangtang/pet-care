@@ -4,6 +4,7 @@ const navLinks = [
   { href: "#services", label: "服务" },
   { href: "#price", label: "价目" },
   { href: "#process", label: "流程" },
+  { href: "#support-reviews", label: "客服评价" },
   { href: "#booking", label: "位置" },
   { href: "#booking", label: "预约" }
 ];
@@ -126,16 +127,67 @@ const galleryImages = [
 
 const reviews = [
   {
-    body: "我家狗怕吹风，这里会分段安抚，洗完蓬松但不炸毛，香味也很自然。",
-    author: "Lucky 主人"
+    body: "我家狗怕吹风，洗护师会分段安抚，吹干时还会停下来让它缓一缓。接回家毛很蓬松，香味也自然。",
+    author: "Lucky 主人",
+    detail: "比熊 · 基础洗护"
   },
   {
-    body: "猫咪全程单独时段，接回家没有明显应激，耳朵和脚底都清理得很仔细。",
-    author: "雪球 主人"
+    body: "猫咪全程单独时段，接回家没有明显应激。耳朵、脚底和尾巴根都清理得很仔细，照片反馈也及时。",
+    author: "雪球 主人",
+    detail: "长毛猫 · 猫咪专护"
   },
   {
-    body: "价格讲得清楚，洗前会先说毛结情况，造型修完非常清爽，夏天舒服多了。",
-    author: "豆包 主人"
+    body: "价格讲得清楚，洗前会先说毛结情况，造型修完非常清爽。夏天短一点但没有剪秃，比例很好看。",
+    author: "豆包 主人",
+    detail: "泰迪 · 美容造型"
+  },
+  {
+    body: "第一次带老年犬来，店里先确认皮肤和关节状态，洗得很慢也很稳。回家以后精神不错，没有一直挠。",
+    author: "糯米 主人",
+    detail: "老年犬 · 温和洗护"
+  },
+  {
+    body: "换毛期掉毛很夸张，做完深层梳理以后家里轻松很多。店员还教了日常梳毛频率，挺实用。",
+    author: "阿福 主人",
+    detail: "柴犬 · 去浮毛护理"
+  },
+  {
+    body: "能看到洗护过程让人安心，中途发现耳朵有点红也会主动提醒。不是只洗干净，是真的在留意状态。",
+    author: "可乐 主人",
+    detail: "柯基 · 皮毛检查"
+  },
+  {
+    body: "我家猫胆子小，以前洗澡会躲两天，这次回家吃饭睡觉都正常。预约制不用等，对猫很友好。",
+    author: "芝麻 主人",
+    detail: "短毛猫 · 独立时段"
+  },
+  {
+    body: "接送前后都会发消息确认，洗完还拍了干净的小照片。上班族省心很多，服务节奏也很稳。",
+    author: "奶茶 主人",
+    detail: "博美 · 接送洗护"
+  }
+];
+
+const reviewCarousel = [...reviews, ...reviews];
+
+const supportReviews = [
+  {
+    score: "4.9",
+    title: "响应很快",
+    body: "晚上咨询也有人回，能直接说明适合的洗护项目和大概用时，预约过程不绕。",
+    author: "奶茶 主人"
+  },
+  {
+    score: "98%",
+    title: "沟通清楚",
+    body: "到店前会提醒携带牵引绳和疫苗情况，洗护中发现打结也会先确认再处理。",
+    author: "可乐 主人"
+  },
+  {
+    score: "5星",
+    title: "售后贴心",
+    body: "洗完会发照片和护理建议，回家后皮肤有点红也耐心帮忙判断注意事项。",
+    author: "团子 主人"
   }
 ];
 
@@ -258,41 +310,6 @@ function Hero() {
           <p className="mb-7 max-w-[560px] text-[19px] text-[rgba(255,255,255,0.9)] max-[560px]:text-[17px]">
             给猫猫狗狗做一次干净、放松、香香的洗护。温和清洁、基础美容、皮肤护理和接送服务，一站式照顾毛孩子的体面与舒适。
           </p>
-          <form
-            className="mb-4 grid max-w-[620px] grid-cols-[1fr_1fr_auto] items-end gap-3 rounded-lg border border-[rgba(255,255,255,0.28)] bg-[rgba(255,255,255,0.14)] p-3.5 backdrop-blur-[14px] max-[760px]:grid-cols-1"
-            action="#booking"
-            aria-label="快速选择期望到店时间"
-          >
-            <label className="grid gap-1.5 text-[13px] font-bold text-[rgba(255,255,255,0.82)]">
-              期望到店日期
-              <input
-                className="min-h-11 rounded-lg border border-[rgba(255,255,255,0.36)] bg-[rgba(255,255,255,0.94)] px-3 text-[15px] font-semibold text-[var(--ink)] outline-none focus:border-[var(--sun)] focus:shadow-[0_0_0_4px_rgba(255,209,102,0.24)]"
-                type="date"
-                name="arrival-date"
-              />
-            </label>
-            <label className="grid gap-1.5 text-[13px] font-bold text-[rgba(255,255,255,0.82)]">
-              期望到店时段
-              <select
-                className="min-h-11 rounded-lg border border-[rgba(255,255,255,0.36)] bg-[rgba(255,255,255,0.94)] px-3 text-[15px] font-semibold text-[var(--ink)] outline-none focus:border-[var(--sun)] focus:shadow-[0_0_0_4px_rgba(255,209,102,0.24)]"
-                name="arrival-time"
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  选择时段
-                </option>
-                {timeOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-            <button
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border-0 bg-[var(--sun)] px-[18px] font-extrabold text-[#102b27] shadow-[0_10px_20px_rgba(255,209,102,0.22)]"
-              type="submit"
-            >
-              带上时间预约
-            </button>
-          </form>
           <div className="mb-[38px] flex flex-wrap gap-3 max-[560px]:grid">
             <ButtonLink href="#booking">预约到店</ButtonLink>
             <ButtonLink href="#services" variant="secondary">
@@ -479,19 +496,87 @@ function GalleryAndReviews() {
             </div>
           ))}
         </div>
-        <div className="mt-[26px] grid grid-cols-3 gap-[18px] max-[860px]:grid-cols-1">
-          {reviews.map((review) => (
-            <article
-              className="card-shadow rounded-lg border border-[var(--line)] bg-white p-6"
-              key={review.author}
-            >
-              <div className="text-lg tracking-normal text-[#e8a600]">
-                ★★★★★
-              </div>
-              <p className="text-[var(--muted)]">{review.body}</p>
-              <strong className="mt-[18px] block">{review.author}</strong>
-            </article>
-          ))}
+        <div
+          className="review-carousel mt-[30px] overflow-hidden"
+          aria-label="客户评价轮播"
+        >
+          <div className="review-track flex w-max gap-[18px]">
+            {reviewCarousel.map((review, index) => (
+              <article
+                className="card-shadow flex min-h-[250px] w-[360px] shrink-0 flex-col rounded-lg border border-[var(--line)] bg-white p-6 max-[560px]:w-[calc(100vw-48px)]"
+                key={`${review.author}-${index}`}
+              >
+                <div
+                  className="text-lg tracking-normal text-[#e8a600]"
+                  aria-label="五星评价"
+                >
+                  ★★★★★
+                </div>
+                <p className="mt-3 text-[16px] text-[var(--muted)]">
+                  {review.body}
+                </p>
+                <div className="mt-auto pt-[22px]">
+                  <strong className="block text-[17px]">{review.author}</strong>
+                  <span className="text-sm font-semibold text-[var(--mint-dark)]">
+                    {review.detail}
+                  </span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SupportReviews() {
+  return (
+    <section className="py-[84px] max-[560px]:py-[58px]" id="support-reviews">
+      <div className="container-shell">
+        <SectionHead
+          title="客服评价"
+          body="从咨询、预约提醒到洗后反馈，主人更在意的是沟通是否清楚、响应是否及时。"
+        />
+        <div className="grid grid-cols-[0.78fr_1.22fr] gap-[18px] max-[860px]:grid-cols-1">
+          <div className="rounded-lg bg-[var(--mint-dark)] p-7 text-white">
+            <span className="text-[15px] font-bold text-[rgba(255,255,255,0.72)]">
+              近 30 天客服满意度
+            </span>
+            <strong className="mt-3 block text-[clamp(48px,7vw,76px)] leading-none">
+              4.9
+            </strong>
+            <p className="mt-4 text-[rgba(255,255,255,0.82)]">
+              咨询平均 5 分钟内响应，预约前会确认宠物状态、服务项目和预计到店时间。
+            </p>
+            <div className="mt-7 grid grid-cols-2 gap-3 text-sm font-bold">
+              <span className="rounded-lg border border-[rgba(255,255,255,0.2)] px-3 py-2.5">
+                预约提醒
+              </span>
+              <span className="rounded-lg border border-[rgba(255,255,255,0.2)] px-3 py-2.5">
+                洗后回访
+              </span>
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-[18px] max-[860px]:grid-cols-1">
+            {supportReviews.map((review) => (
+              <article
+                className="card-shadow rounded-lg border border-[var(--line)] bg-white p-6"
+                key={review.title}
+              >
+                <div className="mb-5 flex items-center justify-between gap-3">
+                  <strong className="text-[30px] leading-none text-[var(--coral)]">
+                    {review.score}
+                  </strong>
+                  <span className="rounded-lg bg-[var(--soft)] px-3 py-1.5 text-sm font-extrabold text-[var(--mint-dark)]">
+                    {review.title}
+                  </span>
+                </div>
+                <p className="text-[var(--muted)]">{review.body}</p>
+                <strong className="mt-[18px] block">{review.author}</strong>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -501,7 +586,7 @@ function GalleryAndReviews() {
 function Booking() {
   return (
     <section className="py-[84px] max-[560px]:py-[58px]" id="booking">
-      <div className="container-shell grid grid-cols-[0.95fr_1.05fr] items-stretch gap-[30px] max-[860px]:grid-cols-1">
+      <div className="container-shell grid grid-cols-1 gap-[30px]">
         <div className="rounded-lg bg-[var(--mint-dark)] p-[34px] text-white">
           <h2 className="text-[clamp(30px,4vw,44px)] leading-[1.12] font-bold">
             预约一个干净舒服的洗护时段
@@ -531,8 +616,8 @@ function Booking() {
               alt="可爱清爽风格的敦煌市沙州夜市门店位置地图，标出云朵宠物洗护店、敦煌夜市、沙州夜市、阳关中路、沙州南路、西门和西域西路"
               width={1200}
               height={900}
-              sizes="(max-width: 860px) 100vw, 45vw"
-              className="h-auto w-full"
+              sizes="(max-width: 1120px) 100vw, 1120px"
+              className="block h-auto w-full"
             />
             <div className="flex items-center justify-between gap-3 bg-white px-3.5 pt-3 pb-3.5 text-[13px] font-extrabold text-[#235d51] max-[560px]:grid max-[560px]:items-start">
               <span>
@@ -637,6 +722,7 @@ export default function Home() {
         <Prices />
         <Process />
         <GalleryAndReviews />
+        <SupportReviews />
         <Booking />
       </main>
       <Footer />
