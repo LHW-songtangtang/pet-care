@@ -102,6 +102,31 @@ textarea {
   animation-delay: 10s;
 }
 
+.review-carousel {
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000000 8%,
+    #000000 92%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000000 8%,
+    #000000 92%,
+    transparent
+  );
+}
+
+.review-track {
+  animation: reviewMarquee 42s linear infinite;
+}
+
+.review-carousel:hover .review-track {
+  animation-play-state: paused;
+}
+
 .process-grid {
   counter-reset: steps;
 }
@@ -146,5 +171,33 @@ textarea {
   100% {
     width: 9px;
     background: rgba(255, 255, 255, 0.55);
+  }
+}
+
+@keyframes reviewMarquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(calc(-50% - 9px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-slide,
+  .carousel-dot,
+  .review-track {
+    animation: none;
+  }
+
+  .review-track {
+    width: auto;
+  }
+
+  .review-carousel {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }
