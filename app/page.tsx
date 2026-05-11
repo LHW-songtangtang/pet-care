@@ -258,6 +258,41 @@ function Hero() {
           <p className="mb-7 max-w-[560px] text-[19px] text-[rgba(255,255,255,0.9)] max-[560px]:text-[17px]">
             给猫猫狗狗做一次干净、放松、香香的洗护。温和清洁、基础美容、皮肤护理和接送服务，一站式照顾毛孩子的体面与舒适。
           </p>
+          <form
+            className="mb-4 grid max-w-[620px] grid-cols-[1fr_1fr_auto] items-end gap-3 rounded-lg border border-[rgba(255,255,255,0.28)] bg-[rgba(255,255,255,0.14)] p-3.5 backdrop-blur-[14px] max-[760px]:grid-cols-1"
+            action="#booking"
+            aria-label="快速选择期望到店时间"
+          >
+            <label className="grid gap-1.5 text-[13px] font-bold text-[rgba(255,255,255,0.82)]">
+              期望到店日期
+              <input
+                className="min-h-11 rounded-lg border border-[rgba(255,255,255,0.36)] bg-[rgba(255,255,255,0.94)] px-3 text-[15px] font-semibold text-[var(--ink)] outline-none focus:border-[var(--sun)] focus:shadow-[0_0_0_4px_rgba(255,209,102,0.24)]"
+                type="date"
+                name="arrival-date"
+              />
+            </label>
+            <label className="grid gap-1.5 text-[13px] font-bold text-[rgba(255,255,255,0.82)]">
+              期望到店时段
+              <select
+                className="min-h-11 rounded-lg border border-[rgba(255,255,255,0.36)] bg-[rgba(255,255,255,0.94)] px-3 text-[15px] font-semibold text-[var(--ink)] outline-none focus:border-[var(--sun)] focus:shadow-[0_0_0_4px_rgba(255,209,102,0.24)]"
+                name="arrival-time"
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  选择时段
+                </option>
+                {timeOptions.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </label>
+            <button
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border-0 bg-[var(--sun)] px-[18px] font-extrabold text-[#102b27] shadow-[0_10px_20px_rgba(255,209,102,0.22)]"
+              type="submit"
+            >
+              带上时间预约
+            </button>
+          </form>
           <div className="mb-[38px] flex flex-wrap gap-3 max-[560px]:grid">
             <ButtonLink href="#booking">预约到店</ButtonLink>
             <ButtonLink href="#services" variant="secondary">
@@ -534,8 +569,8 @@ function Booking() {
             <Field label="预约日期">
               <input type="date" name="date" />
             </Field>
-            <Field label="到店时段">
-              <select name="time">
+            <Field label="期望到店时间">
+              <select name="arrival-time">
                 {timeOptions.map((option) => (
                   <option key={option}>{option}</option>
                 ))}
